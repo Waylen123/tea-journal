@@ -323,6 +323,13 @@ textarea.input-text{min-height:96px;resize:vertical;line-height:1.6}
   .record-card{padding:18px}
   .form-card{padding:28px}
 }
+@media (max-width:640px){
+  .topbar-inner{flex-wrap:wrap;row-gap:6px}
+  .main-nav{order:3;width:100%;margin-left:0;gap:4px}
+  .main-nav a{flex:0 0 auto;width:calc(25% - 3px);box-sizing:border-box;text-align:center;padding:7px 4px;font-size:14px}
+  .main-nav a.nav-pj{padding-top:5px;padding-bottom:5px}
+  .btn-add{margin-left:auto}
+}
 @media (max-width:480px){
   .main-nav a{padding:8px 9px;font-size:14px}
   .btn-add{padding:9px 12px;font-size:14px}
@@ -369,6 +376,33 @@ textarea.input-text{min-height:96px;resize:vertical;line-height:1.6}
 .tier-table th{background:#F1EBDD;font-size:12.5px;padding:10px 12px;text-align:left;font-weight:700}
 .tier-table td{padding:11px 12px;font-size:13px;border-top:1px solid var(--line);vertical-align:top;line-height:1.5}
 .tier-table td:first-child{font-weight:700;color:var(--primary);white-space:nowrap}
+/* ===== 茶韵成书 ===== */
+.book-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px 15px 13px;box-shadow:var(--shadow)}
+.book-card .bk-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.book-card .bk-type{display:inline-flex;align-items:center;gap:5px;background:rgba(47,75,58,.1);color:var(--primary);font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px}
+.book-card .bk-chap{font-family:var(--serif);font-size:12.5px;color:var(--ink-3)}
+.book-card .bk-sum{font-size:13.5px;color:var(--ink-2);line-height:1.72}
+.book-card .bk-quote{margin-top:12px;padding:12px 14px;background:#F5F0E6;border-left:3px solid var(--primary);border-radius:0 10px 10px 0;font-family:var(--serif);font-size:13.5px;color:#3D4438;line-height:1.85;letter-spacing:.2px}
+.book-card .bk-src{margin-top:11px;font-size:11.5px;color:var(--ink-3);line-height:1.6;padding-top:9px;border-top:1px dashed var(--line);display:flex;gap:6px;align-items:flex-start}
+.book-card .bk-src svg{width:13px;height:13px;stroke:var(--ink-3);flex-shrink:0;margin-top:2px}
+.book-page-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
+.book-page-head h2{font-family:var(--serif);font-size:24px;font-weight:700}
+.book-page-head .bp-sub{font-size:12.5px;color:var(--ink-3)}
+.book-lead{font-size:13.5px;color:var(--ink-3);line-height:1.75;max-width:54ch;margin-bottom:16px}
+.book-search{display:flex;align-items:center;background:#F5F0E6;border:1px solid var(--line);border-radius:12px;padding:0 12px;gap:8px;transition:border-color .15s var(--ease-out),background .15s var(--ease-out)}
+.book-search:focus-within{border-color:var(--primary-2);background:var(--surface)}
+.book-search svg{width:18px;height:18px;stroke:var(--ink-3);flex-shrink:0}
+.book-search input{flex:1;border:none;background:none;padding:12px 0;outline:none;min-width:0;font-size:16px;color:var(--ink);font-family:inherit}
+.book-search input::placeholder{color:var(--ink-3);font-size:14px}
+.book-search .bq-clear{width:24px;height:24px;border-radius:50%;border:none;background:rgba(47,75,58,.12);color:var(--primary);font-size:14px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0}
+.book-search .bq-clear:active{transform:scale(.94)}
+.book-count{font-size:12.5px;color:var(--ink-3);margin-top:12px}
+.book-list{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px;align-items:start}
+.book-empty{padding:34px 16px;text-align:center;color:var(--ink-3);font-size:13.5px;line-height:1.8}
+@media (min-width:768px){
+  .book-list{grid-template-columns:1fr 1fr}
+}
+
 
 /* ===== 韦氏茶坊署名水印 ===== */
 .weishi-watermark{position:fixed;right:12px;bottom:10px;z-index:9999;pointer-events:none;display:flex;align-items:center;gap:5px;background:rgba(230,234,228,.72);backdrop-filter:blur(1px);border:1px solid rgba(47,75,58,.16);border-radius:999px;padding:3px 12px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
@@ -386,6 +420,7 @@ textarea.input-text{min-height:96px;resize:vertical;line-height:1.6}
     </div>
     <nav class="main-nav" id="main-nav">
       <a href="#/home" data-route="home">首页</a>
+      <a href="#/book" data-route="book">茶韵成书</a>
       <a href="#/list" data-route="list" class="nav-pj"><span>品鉴</span><span>记录</span></a>
       <a href="#/stats" data-route="stats">统计</a>
     </nav>
@@ -586,6 +621,22 @@ textarea.input-text{min-height:96px;resize:vertical;line-height:1.6}
     </div>
     <p style="font-size:13.5px;color:var(--ink-3);margin-bottom:12px">标注"本月"的为当前月份（2026-10 下旬起）；茶季以产区常规时间为准，实际以当年天气为准。</p>
     <div class="month-grid" id="month-grid"></div>
+  </section>
+
+  <!-- ===== 视图：茶韵成书 ===== -->
+  <section id="view-book" class="view hidden">
+    <div class="book-page-head">
+      <h2>茶韵成书</h2>
+      <span class="bp-sub" id="book-sub"></span>
+    </div>
+    <p class="book-lead">从古籍到今人的茶书里各摘一段最见分量的文字：先一段提炼出的要点，再附书中原文，末尾注明出处。古籍挑的多是少人熟读的冷本，版本众多、无统一页码，出处按篇目标注；今人茶书标页码与版本。</p>
+    <div class="book-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6" stroke-linecap="round"/></svg>
+      <input id="book-q" type="text" inputmode="search" autocomplete="off" placeholder="搜书名、朝代、篇目或原文片段">
+      <button type="button" class="bq-clear hidden" id="book-q-clear" aria-label="清空搜索">×</button>
+    </div>
+    <div class="book-count" id="book-count"></div>
+    <div class="book-list" id="book-list"></div>
   </section>
 
   <!-- ===== 视图：茶类详情 ===== -->
@@ -989,6 +1040,103 @@ var TEA_DETAILS = {
     storage:'干仓密封避光，可存 10 年+；防潮防霉'
   }
 };
+
+/* ============ 茶韵成书 · 书摘 ============ */
+var BOOK_NOTES = [
+  {
+    type:'唐', book:'茶经', chapter:'', src:'唐·陆羽《茶经》· 五之煮',
+    sum:'陆羽给水排了座次：山泉最好，江水次之，井水又次。山泉还要挑「乳泉、石池漫流」的那一种，瀑涌湍急的不用——水要活，但不能躁；水的性子定了茶汤的底子。这一句后来被引用了一千多年，说水的话几乎都从这里起头。',
+    quote:'其水，用山水上，江水中，井水下。其山水，拣乳泉、石池漫流者上；其瀑涌湍漱，勿食之。'
+  },
+  {
+    type:'唐', book:'煎茶水记', chapter:'', src:'唐·张又新《煎茶水记》',
+    sum:'张又新把「水土之宜」说得最直白：茶在产地喝最好，因为水与土本就相配；离开那个地方，同一泡茶的水功只剩一半。后面半句是留的余地——如果烹得好、器也洁，仍能把这一半功补回来。',
+    quote:'夫茶烹于所产处，无不佳也，盖水土之宜。离其处，水功其半，然善烹洁器，全其功也。',
+    note:'书中托名陆羽的「二十水」名录，欧阳修《大明水记》曾加驳正'
+  },
+  {
+    type:'唐', book:'十六汤品', chapter:'', src:'唐·苏廙《十六汤品》',
+    sum:'苏廙把煮水抬到「司命」的位置：汤不对，再好的茶也只能降格成普通末茶。他按老嫩、缓急、器、薪分出十六品，一样一样挑毛病——这句是全书题眼，也是后世论水绕不开的一句话。',
+    quote:'汤者，茶之司命。若名茶而滥汤，则与凡末同调矣。'
+  },
+  {
+    type:'明', book:'茶录', chapter:'', src:'明·张源《茶录》· 品泉',
+    sum:'一句「茶者水之神，水者茶之体」，把茶与水的主从说透了：没有真水，茶显不出神采；没有精茶，也尝不出水的质地。末一句「真源无味，真水无香」后来常被借去说做人的境界，源头其实在这里。',
+    quote:'茶者水之神，水者茶之体。非真水莫显其神，非精茶曷窥其体。……真源无味，真水无香。'
+  },
+  {
+    type:'明', book:'阳羡茗壶系', chapter:'', src:'明·周高起《阳羡茗壶系》· 正始',
+    sum:'紫砂壶的开山故事：供春是吴颐山家的青衣，在寺中服侍的空当偷学老僧做壶，用茶匙挖空壶身、手指内外按压，指纹都留在胎上。周高起在朋友家见到时大彬所仿、刻着「供春」二字，才断了几百年的姓名之争。',
+    quote:'供春，学使吴颐山家青衣也。颐山读书金沙寺中，供春于给役之暇，窃仿老僧心匠，亦淘细土抟胚。茶匙穴中，指掠内外，指螺文隐起可按，胎必累按，故腹半尚现节腠，视以辨真。'
+  },
+  {
+    type:'明', book:'岕茶笺', chapter:'', src:'明·冯可宾《岕茶笺》· 论蒸茶',
+    sum:'罗岕茶不炒、只蒸，是明代绿茶里的异数。冯可宾记下火候的关键：以「皮梗碎而色带赤」为度，蒸过头就失鲜；锅里还得不断换新水，因为煮过多次的熟汤会把茶味夺走。',
+    quote:'蒸茶须看叶之老嫩，定蒸之迟速，以皮梗碎而色带赤为度，若太熟则失鲜。其锅内汤须频换新水，盖熟汤能夺茶味也。'
+  },
+  {
+    type:'绿茶', book:'吃茶一水间', author:'王迎新', chapter:'蒸青煎茶浅翠汤', page:'第 49 页',
+    edition:'山东画报出版社 2013 年 3 月第 1 版',
+    sum:'绿茶贵在一个「清」字：不发酵、汤色浅翠、香气清扬。王迎新写蒸青与煎茶，把「清」落回水、器与时令上——水要活，火要缓，席面要静；那层浅翠，是清静之处才出得来的颜色。',
+    quote:'「清凉月，月到天心，光明殊皎洁……清凉风，凉风解愠，暑期已无踪……清凉水，清水一渠，涤荡诸污秽……清凉，清凉，无上，究竟，真常！」篆香烧尽，日影西沉，卷上笔墨朴拙圆满，罗汉们欢喜自在。'
+  },
+  {
+    type:'乌龙茶', book:'吃茶一水间', author:'王迎新', chapter:'肉桂汤里忆终南', page:'第 19 页',
+    edition:'山东画报出版社 2013 年 3 月第 1 版',
+    sum:'岩茶的席面不必讲究：一方旧石盘、几位故人，就够瀹一泡肉桂。作者借器物与旧游写茶味，把香气记在人事里——「汤里忆终南」，记的是茶，也是当时的人。',
+    quote:'晒台是院落里一方古旧的石墨盘，偶尔有友来访，石墨盘也就充做了茶台。'
+  },
+  {
+    type:'黑茶', book:'吃茶一水间', author:'王迎新', chapter:'金弹子煮出蜜糖香', page:'第 16 页',
+    edition:'山东画报出版社 2013 年 3 月第 1 版',
+    sum:'老茶要看水路怎么走。作者一水一水往下喝：一水橙红、二水陈香里透荷味、三水砂滑带梅子、四水以后越发明晰——苦涩退去是时间给的，层次是一泡一泡辨出来的。',
+    quote:'烧开的水再滚了一分钟，润茶再注，一水便橙红如落日，苦涩早无踪；二水，陈香中的荷味渐渐浓郁，叶底中还竟有一条返青的芽片；三水，佳景越发明晰，茶汤在口中峰回路转，辨得出细细砂滑舌尖，微有梅子味；四水、……'
+  },
+  {
+    type:'花茶', book:'吃茶一水间', author:'王迎新', chapter:'紫陶壶瀹出桂花香', page:'第 29 页',
+    edition:'山东画报出版社 2013 年 3 月第 1 版',
+    sum:'配花瀹茶讲究比例：花只取半含半放、香气正盛的那一点，量随茶定。花多则香压茶，花少则茶不领香——香与茶要相互衬得住，才叫「茶韵」。',
+    quote:'茉莉、玫瑰、蔷薇、兰蕙、桔花、栀子、木香、梅花，皆可作茶。诸花开时，摘其半含半放之香气全者，量茶叶多少，摘花为茶。花多则太香，而脱茶韵；花少……',
+    note:'此段系书中引用明·钱椿年著、顾元庆删校《茶谱》'
+  }
+];
+var _bookQ = '';
+function renderBook(){
+  var q = _bookQ.trim().toLowerCase();
+  var items = BOOK_NOTES.filter(function(n){
+    if(!q) return true;
+    return [n.type,n.book,(n.author||''),(n.chapter||''),(n.page||''),(n.src||''),n.sum,n.quote,(n.note||'')].join(' ').toLowerCase().indexOf(q)!==-1;
+  });
+  var books = {};
+  BOOK_NOTES.forEach(function(n){ books[n.book] = 1; });
+  $('book-sub').textContent = Object.keys(books).length + ' 部书 · ' + BOOK_NOTES.length + ' 则';
+  $('book-count').textContent = q ? ('「' + _bookQ.trim() + '」找到 ' + items.length + ' 则') : ('已收 ' + BOOK_NOTES.length + ' 则');
+  if(!items.length){
+    $('book-list').innerHTML = '<div class="book-empty">没有匹配的段落<br>换个词试试，比如「肉桂」「绿茶」「水」</div>';
+    return;
+  }
+  $('book-list').innerHTML = items.map(function(n){
+    return '<article class="book-card">'+
+      '<div class="bk-head"><span class="bk-type">'+esc(n.type)+'</span><span class="bk-chap">'+esc('《'+n.book+'》'+(n.chapter?'· '+n.chapter:''))+'</span></div>'+
+      '<div class="bk-sum">'+esc(n.sum)+'</div>'+
+      '<div class="bk-quote">'+esc(n.quote)+'</div>'+
+      '<div class="bk-src"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke-linecap="round" stroke-linejoin="round"/></svg><span>'+esc((n.src || (n.author+'《'+n.book+'》· '+n.page+' · '+n.edition))+(n.note?'（'+n.note+'）':''))+'</span></div>'+
+      '</article>';
+  }).join('');
+}
+function bindBookSearch(){
+  var input = $('book-q'), clearBtn = $('book-q-clear');
+  if(!input || input.dataset.bound) return;
+  input.dataset.bound = '1';
+  function sync(){
+    _bookQ = input.value;
+    clearBtn.classList.toggle('hidden', !input.value);
+    renderBook();
+  }
+  input.addEventListener('input', sync);
+  input.addEventListener('keydown', function(e){ if(e.key==='Escape'){ input.value=''; sync(); input.blur(); } });
+  clearBtn.addEventListener('click', function(){ input.value=''; sync(); input.focus(); });
+}
 function renderTypeDetail(id){
   var d = TEA_DETAILS[id];
   if(!d){ navigate('home'); return; }
@@ -1024,13 +1172,14 @@ function navigate(to, params){
     openEditForm(params);
   }else{
     $('view-edit').classList.add('hidden');
-    var views = {home:'view-home', list:'view-list', stats:'view-stats', season:'view-season', type:'view-type'};
+    var views = {home:'view-home', book:'view-book', list:'view-list', stats:'view-stats', season:'view-season', type:'view-type'};
     Object.keys(views).forEach(function(k){
       $(views[k]).classList.toggle('hidden', k!==to);
     });
     var navs = document.querySelectorAll('#main-nav a');
     navs.forEach(function(a){ a.classList.toggle('active', a.getAttribute('data-route')===to); });
     if(to==='home') renderHome();
+    if(to==='book'){ renderBook(); bindBookSearch(); }
     if(to==='list') renderList();
     if(to==='stats') renderStats();
     if(to==='season') renderSeason();
@@ -1044,6 +1193,7 @@ function parseHash(){
   if(!h) return 'home';
   if(h.indexOf('edit')===0) return 'edit';
   if(h.indexOf('list')===0) return 'list';
+  if(h.indexOf('book')===0) return 'book';
   if(h.indexOf('stats')===0) return 'stats';
   if(h.indexOf('season')===0) return 'season';
   if(h.indexOf('type')===0){ currentTypeId = decodeURIComponent(h.slice(5)); return 'type'; }
